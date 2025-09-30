@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Welcome • Project 1</title>
+  <meta name="theme-color" content="#0964f6" />
+  <style>
+    :root{
+      --from:#059574; 
+      --to:#0964f6;  
+      --txt:#f8fafc;
+      --muted:#dbeafe;
+      --glass: rgba(255,255,255,.10);
+    }
+
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color:var(--txt);
+      background: radial-gradient(90vw 70vw at 15% 20%, rgba(9,100,246,.28), transparent 60%),
+                  radial-gradient(85vw 65vw at 85% 15%, rgba(5,149,116,.26), transparent 60%),
+                  linear-gradient(135deg, var(--from), var(--to));
+      display:flex; align-items:center; justify-content:center;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      overflow:hidden;
+    }
+
+   
+    .blob{
+      position:fixed; border-radius:50%; filter: blur(28px); opacity:.55;
+      mix-blend-mode:screen; pointer-events:none;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .blob.b1{ width:70vw; height:70vw; left:-20vw; bottom:-10vw; background:#22d3ee33; }
+    .blob.b2{ width:60vw; height:60vw; right:-15vw; top:-10vw; background:#a78bfa33; animation-duration:22s }
+    @keyframes drift{
+      0%{ transform: translate3d(0,0,0) scale(1) }
+      100%{ transform: translate3d(2vw,-2vw,0) scale(1.04) }
+    }
+
+    
+    .wrap{ width:100%; max-width: 460px }
+    .card{
+      background: var(--glass);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.14);
+      overflow:hidden;
+      animation: riseIn .7s ease-out both .05s;
+    }
+    @keyframes riseIn{
+      from{ transform: translateY(10px); opacity:0 }
+      to{ transform: translateY(0); opacity:1 }
+    }
+
+    .inner{ padding: 22px 18px 20px }
+
+    /* Header */
+    h1{
+      margin:0 0 6px;
+      font-size: clamp(22px, 6vw, 32px);
+      line-height:1.15;
+      background: linear-gradient(90deg, #ffffff, #e2e8f0, #ffffff);
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent;
+      letter-spacing:.2px;
+      animation: sheen 5s ease-in-out infinite;
+      text-wrap: balance;
+      text-align:center;
+    }
+    @keyframes sheen{
+      0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+    }
+
+    h2{
+      margin: 0 0 14px;
+      text-align:center;
+      font-weight:500;
+      font-size: clamp(14px, 3.8vw, 18px);
+      color: var(--muted);
+      position:relative;
+      display:inline-block;
+      left:50%; transform:translateX(-50%);
+      padding-bottom:.35rem;
+    }
+    h2::after{
+      content:"";
+      position:absolute; left:0; bottom:0; height:2px; width:100%;
+      background: linear-gradient(90deg, var(--from), var(--to));
+      transform: scaleX(.3);
+      transform-origin:center;
+      border-radius:999px;
+      animation: underline .9s cubic-bezier(.2,.8,.2,1) .3s forwards;
+    }
+    @keyframes underline{ to{ transform: scaleX(1) } }
+
+    .members{
+      margin-top:12px; padding-top:12px;
+      border-top:1px dashed rgba(255,255,255,.25);
+    }
+    .label{ margin:0 0 10px; text-align:center; font-size:14px; color:#eef2ff; opacity:.95 }
+
+    .chips{
+      display:grid; grid-template-columns:1fr; gap:10px;
+    }
+    .chip{
+      display:flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      min-height:48px;
+      box-shadow: inset 0 0 0 0 rgba(255,255,255,0);
+      transition: transform .15s ease, box-shadow .2s ease;
+      touch-action: manipulation;
+    }
+    .chip:active{ transform: scale(.99) }
+    .chip svg{ width:18px; height:18px; opacity:.9; flex:0 0 auto }
+    .chip span{ font-size: 15px }
+
+ 
+    .cta{
+      margin-top:14px; width:100%;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px 16px;
+      border-radius: 14px;
+      font-weight:600;
+      background: linear-gradient(135deg, var(--from), var(--to));
+      border:1px solid rgba(255,255,255,.25);
+      color:#fff; text-decoration:none;
+      box-shadow: 0 8px 26px rgba(0,0,0,.28);
+      min-height:52px;
+      letter-spacing:.2px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cta:active{ transform: translateY(1px) }
+
+    @media (min-width: 640px){
+      .inner{ padding: 26px 24px 24px }
+      .chips{ grid-template-columns: repeat(2, 1fr) }
+    }
+
+  
+    @media (prefers-reduced-motion: reduce){
+      .blob{ animation:none }
+      h1,h2::after,.card{ animation:none }
+      .cta,.chip{ transition:none }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+
+  <main class="wrap" role="main">
+    <section class="card" aria-labelledby="title">
+      <div class="inner">
+        <h1 id="title">Welcome to My First Website</h1>
+        <h2>Project 1 in ITENGL100</h2>
+
+        <div class="members" aria-labelledby="members-title">
+          <p id="members-title" class="label"><strong>Members</strong></p>
+
+          <div class="chips" role="list">
+            <div class="chip" role="listitem">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z" fill="currentColor"/>
+              </svg>
+              <span>Jozel M. Viernes</span>
+            </div>
+
+            <div class="chip" role="listitem">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5Z" fill="currentColor"/>
+              </svg>
+              <span>Ralph Joshua Olanio</span>
+            </div>
+          </div>
+        </div>
+
+      
+      </div>
+    </section>
+  </main>
+</body>
+</html>
